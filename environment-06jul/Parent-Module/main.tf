@@ -13,3 +13,18 @@ module "subnets-creation" {
   source     = "../Child-Module/3azurerm_subnet"
   c-sbn      = var.p-sbn
 }
+
+module "pip-creation" {
+  depends_on = [ module.rg-creation ]
+  source = "../Child-Module/4azurerm_public_ip"
+  c-pip = var.p-pip
+}
+
+module "bastion-creation" {
+  depends_on = [ module.rg-creation,module.pip-creation,module.subnets-creation ]
+  source = "../Child-Module/5.1azurerm_bastion"
+  c-bas = var.p-bas
+  subnetids = module.subnets-creation.subnetid
+  pipids = module.pip-creation.pip-output
+  
+}

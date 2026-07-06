@@ -29,4 +29,23 @@ p-sbn = {
   }
 
 }
+p-pip = {
+  pip1={
+    name="pipforbastion"
+    location="west us"
+    gorup="rg-dev"
+    method="Static"
 
+  }
+}
+
+p-bas = {
+  bastion={
+    name="bastionforlalacompany"
+    location="west us"
+    group="rg-dev"
+    ipname="ip-config-for-bastion"
+    subnetname="subnet3"
+    pipname="pip1"
+  }
+}
