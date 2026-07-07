@@ -49,3 +49,61 @@ p-bas = {
     pipname="pip1"
   }
 }
+
+p-nic={
+  nicnetflix1={
+    name="nic-netflix1"
+    location="west us"
+    group="rg-dev"
+    ipcname="ip-config-netflix1"
+    add-alloc="Dynamic"
+    subnetid="subnet1"
+  }
+
+  nicnetflix2={
+    name="nic-netflix2"
+    location="west us"
+    group="rg-dev"
+    ipcname="ip-config-netflix2"
+    add-alloc="Dynamic"
+    subnetid="subnet1"
+  }
+
+  nicstarbucks1={
+    name="nic-starbucks1"
+    location="west us"
+    group="rg-dev"
+    ipcname="ip-config-netflix1"
+    add-alloc="Dynamic"
+    subnetid="subnet2"
+  }
+
+  nicstarbucks2={
+    name="nic-starbucks2"
+    location="west us"
+    group="rg-dev"
+    ipcname="ip-config-netflix2"
+    add-alloc="Dynamic"
+    subnetid="subnet2"
+  }
+}
+
+p-nsg={
+  vm-nsg1={
+    nsgname="vmnsg-1"
+    location="west us"
+    group="rg-dev"
+    inbound={
+      name                       = "Allow-SSH"
+      priority                   = 100
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_range     = "22"
+      source_address_prefix      = "*"
+      destination_address_prefix = "* "
+    }
+
+  }
+}

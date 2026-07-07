@@ -28,3 +28,15 @@ module "bastion-creation" {
   pipids = module.pip-creation.pip-output
   
 }
+
+module "nic-creation" {
+  depends_on = [ module.rg-creation,module.subnets-creation ]
+  source = "../Child-Module/5azurerm_network_interface"
+  c-nic = var.p-nic
+  subnetid = module.subnets-creation.subnetid
+}
+module "nsg-creation" {
+  depends_on = [ module.rg-creation ]
+  source = "../Child-Module/6azurerm_network_security_group"
+  c-nsg = var.p-nsg
+}
